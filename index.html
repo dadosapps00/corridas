@@ -6,28 +6,64 @@
 <title>Controle de Corridas</title>
 <meta name="description" content="App do motorista: lance corridas pelo print, mensagem ou voz, calcule o km e gere o relatório em PDF para cobrar a empresa.">
 <meta property="og:title" content="Controle de Corridas">
-<meta property="og:description" content="Do pedido no WhatsApp ao relatório para cobrar a empresa — tudo no celular.">
+<meta property="og:description" content="Do pedido no WhatsApp ao relatório para cobrar a empresa — tudo no celular, até sem internet.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://dadosapps00.github.io/corridas/icon.png">
 <meta name="theme-color" content="#0f1b2d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Corridas">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta property="og:image" content="https://dadosapps00.github.io/corridas/icon.png">
 <style>
-  html,body{margin:0;height:100%;background:#0f1b2d;overflow:hidden}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
-  #ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#c6d0de;font:600 15px/1.4 system-ui,Segoe UI,Arial,sans-serif;transition:opacity .4s}
-  #ld.off{opacity:0;pointer-events:none}
+  html,body{margin:0;height:100%;background:#0f1b2d}
+  #ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#c6d0de;font:600 15px/1.45 system-ui,Segoe UI,Arial,sans-serif;text-align:center;padding:24px}
+  #ld img{width:88px;height:88px;border-radius:20px}
+  #ld button{margin-top:6px;height:48px;padding:0 22px;border:0;border-radius:12px;background:#f2c230;color:#0f1b2d;font-weight:800;font-size:15px}
 </style>
 </head>
 <body>
-<div id="ld"><img src="icon.png" alt="" width="72" height="72" style="border-radius:18px">Abrindo Controle de Corridas…</div>
-<iframe id="app" title="Controle de Corridas"
-  src="https://script.google.com/macros/s/AKfycbwdEL5iOOX-LIR6tmLXvHLOcoFsoelFwFe6KPPS_hMaS82ypl2fA-Qjobnm5M-6ATQi/exec"
-  allow="microphone; camera; clipboard-read; clipboard-write; web-share; geolocation; fullscreen"
-  onload="document.getElementById('ld').classList.add('off')"></iframe>
-<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+<div id="ld"><img src="icon.png" alt=""><span id="msg">Abrindo Controle de Corridas…</span></div>
+<script>
+/* Carrega o app do servidor e guarda uma cópia no celular para abrir sem internet. */
+const API = 'https://script.google.com/macros/s/AKfycbwdEL5iOOX-LIR6tmLXvHLOcoFsoelFwFe6KPPS_hMaS82ypl2fA-Qjobnm5M-6ATQi/exec';
+const CABECA = '<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon.png">' +
+  '<link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#0f1b2d">' +
+  '<script>window.API_URL=' + JSON.stringify(API) + ';<\/script>';
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+async function cacheApp() { try { return await caches.open('corridas-app'); } catch (e) { return null; } }
+async function buscarNovo(c) {
+  try {
+    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 20000);
+    const r = await fetch(API + '?app=1&t=' + Date.now(), { cache: 'no-store', signal: ctl.signal });
+    if (!r.ok) return null;
+    const t = await r.text();
+    if (t.indexOf('id="v-inicio"') < 0) return null;
+    if (c) await c.put('app.html', new Response(t, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+    try { localStorage.setItem('corridas_app_versao', String(Date.now())); } catch (e) {}
+    return t;
+  } catch (e) { return null; }
+}
+function mostrar(html) {
+  html = html.replace('<head>', '<head>' + CABECA);
+  document.open(); document.write(html); document.close();
+}
+(async () => {
+  const c = await cacheApp();
+  let html = null;
+  if (c) { const r = await c.match('app.html'); if (r) html = await r.text(); }
+  if (html) {
+    mostrar(html);              /* abre na hora com a cópia do celular */
+    if (navigator.onLine) buscarNovo(c);   /* e atualiza para a próxima abertura */
+    return;
+  }
+  html = await buscarNovo(c);
+  if (html) return mostrar(html);
+  document.getElementById('msg').innerHTML = 'Sem internet.<br>No primeiro acesso é preciso estar conectado.<br>Depois o app abre mesmo offline.';
+  const b = document.createElement('button'); b.textContent = 'Tentar de novo'; b.onclick = () => location.reload();
+  document.getElementById('ld').appendChild(b);
+})();
+</script>
 </body>
 </html>
