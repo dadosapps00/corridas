@@ -1,0 +1,17 @@
+{
+  "name": "Controle de Corridas",
+  "short_name": "Corridas",
+  "description": "App do motorista: lance corridas, calcule o km e gere o relatório em PDF.",
+  "id": "/corridas/",
+  "start_url": "/corridas/",
+  "scope": "/corridas/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1b2d",
+  "theme_color": "#0f1b2d",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
+  ]
+}

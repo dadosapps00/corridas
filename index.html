@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Corridas">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:image" content="https://dadosapps00.github.io/corridas/icon.png">
 <style>
   html,body{margin:0;height:100%;background:#0f1b2d;overflow:hidden}
@@ -27,5 +28,6 @@
   src="https://script.google.com/macros/s/AKfycbwdEL5iOOX-LIR6tmLXvHLOcoFsoelFwFe6KPPS_hMaS82ypl2fA-Qjobnm5M-6ATQi/exec"
   allow="microphone; camera; clipboard-read; clipboard-write; web-share; geolocation; fullscreen"
   onload="document.getElementById('ld').classList.add('off')"></iframe>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
