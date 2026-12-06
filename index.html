@@ -11,17 +11,18 @@
 <meta name="theme-color" content="#0f1b2d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Corridas">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f2c230'/%3E%3Cpath d='M14 42h36M17 42l4-13a5 5 0 0 1 5-3h12a5 5 0 0 1 5 3l4 13M13 42v6M51 42v6M27 18h10l-1 8h-8z' fill='none' stroke='%230f1b2d' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:image" content="https://dadosapps00.github.io/corridas/icon.png">
 <style>
   html,body{margin:0;height:100%;background:#0f1b2d;overflow:hidden}
   iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
   #ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#c6d0de;font:600 15px/1.4 system-ui,Segoe UI,Arial,sans-serif;transition:opacity .4s}
-  #ld b{width:64px;height:64px;border-radius:18px;background:#f2c230;display:grid;place-items:center;font-size:30px}
   #ld.off{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="ld"><b>🚕</b>Abrindo Controle de Corridas…</div>
+<div id="ld"><img src="icon.png" alt="" width="72" height="72" style="border-radius:18px">Abrindo Controle de Corridas…</div>
 <iframe id="app" title="Controle de Corridas"
   src="https://script.google.com/macros/s/AKfycbwdEL5iOOX-LIR6tmLXvHLOcoFsoelFwFe6KPPS_hMaS82ypl2fA-Qjobnm5M-6ATQi/exec"
   allow="microphone; camera; clipboard-read; clipboard-write; web-share; geolocation; fullscreen"
